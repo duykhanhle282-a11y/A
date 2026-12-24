@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-NEXUS AI v0.7.1 - Anti-Cheat Forensics: bộ kiểm thử REST API (Python + requests)
+NEXUS AI v0.9.0 - Anti-Cheat Forensics: bộ kiểm thử REST API (Python + requests)
 ================================================================================
 
 Kiểm thử các endpoint:
@@ -14,7 +14,7 @@ Kiểm thử các endpoint:
   GET  /security/actions
 
 Luồng chính (mỗi bước in PASS/FAIL riêng):
-  S01  /health trả 200, JSON, version 0.7.1, external_model=false
+  S01  /health trả 200, JSON, version 0.9.0, external_model=false
   S02  GET /security/cases trả 200, JSON list; mỗi hồ sơ có id, case_ref, status, event_type hợp lệ
   S03  Tạo sự cố GIẢ LẬP (synthetic) -> hồ sơ phải ở trạng thái NEEDS_REVIEW
   S04  GET chi tiết hồ sơ -> NEEDS_REVIEW và nội dung khớp CHÍNH XÁC với payload đã gửi ở S03
@@ -75,7 +75,7 @@ requests = None
 
 DEFAULT_BASE_URL = "http://127.0.0.1:8765"
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
-EXPECTED_VERSION = "0.7.1"
+EXPECTED_VERSION = "0.9.0"
 VALID_CASE_STATUSES = {"NEEDS_REVIEW", "CONFIRMED", "DISMISSED"}
 CASE_REF_RE = re.compile(r"NEXUS-[0-9A-F]{12}")
 FINGERPRINT_RE = re.compile(r"[0-9a-f]{16}")
@@ -620,7 +620,7 @@ def validate_base_url(base_url, allow_remote):
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="NEXUS AI v0.7.1 Anti-Cheat Forensics API tests (chỉ dùng dữ liệu synthetic).")
+        description="NEXUS AI v0.9.0 Anti-Cheat Forensics API tests (chỉ dùng dữ liệu synthetic).")
     parser.add_argument("--base-url", default=os.getenv("NEXUS_BASE_URL", DEFAULT_BASE_URL),
                         help=f"Địa chỉ server (mặc định {DEFAULT_BASE_URL})")
     parser.add_argument("--timeout", type=float, default=10.0,
@@ -650,7 +650,7 @@ def main():
     auth_label = "Bearer token từ NEXUS_API_TOKEN (đã ẩn)" if token else "không dùng token"
 
     print("=" * 66)
-    print("  NEXUS AI v0.7.1 - Anti-Cheat Forensics API test")
+    print("  NEXUS AI v0.9.0 - Anti-Cheat Forensics API test")
     print(f"  Mục tiêu : {args.base_url}")
     if args.allow_remote:
         print("  CẢNH BÁO : --allow-remote đang bật. Chỉ dùng môi trường test đã được phê duyệt.")
